@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#060912">
+    <title>Privacy — Fish The Deep</title>
+    <meta name="description" content="Privacy note for Fish The Deep. The App Store label says the game does not collect data. The echo is a path inside a level, not a recording of you.">
+    <style>
+        :root {
+            --abyss: #060912;
+            --ink: #e9f7f5;
+            --mist: #c5ddd8;
+            --dim: #8faba6;
+            --teal: #7ee8df;
+            --lure: #ffc15a;
+            --line: rgba(126, 232, 223, 0.16);
+            --card: rgba(7, 16, 32, 0.82);
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; color-scheme: dark; }
+
+        body {
+            font-family: "Avenir Next", "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(820px 460px at 100% 0%, rgba(16, 92, 112, 0.38), transparent 55%),
+                radial-gradient(560px 380px at 0% 10%, rgba(255, 176, 58, 0.08), transparent 50%),
+                var(--abyss);
+            line-height: 1.65;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background-image: radial-gradient(rgba(126, 232, 223, 0.08) 1px, transparent 1px);
+            background-size: 26px 26px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 70%);
+        }
+
+        ::selection { background: rgba(255, 193, 90, 0.35); color: #fff; }
+
+        a { color: var(--teal); }
+
+        .skip {
+            position: absolute;
+            left: 12px;
+            top: -40px;
+            background: var(--lure);
+            color: #1a1206;
+            padding: 8px 12px;
+            border-radius: 8px;
+            z-index: 30;
+            font-weight: 700;
+        }
+
+        .skip:focus { top: 12px; }
+
+        .nav-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(6, 9, 18, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+        }
+
+        .brand svg { width: 36px; height: 36px; display: block; flex: 0 0 auto; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            font-size: 0.92rem;
+            font-weight: 650;
+        }
+
+        .nav-links a { color: var(--mist); text-decoration: none; }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-links a[aria-current="page"] { color: var(--lure); }
+
+        .lure {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(180deg, #ffd98a, #f0a62e);
+            color: #1a1206 !important;
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 750;
+            white-space: nowrap;
+            box-shadow: 0 0 0 1px rgba(255, 220, 150, 0.35), 0 10px 28px rgba(255, 176, 58, 0.22);
+        }
+
+        .lure:hover { filter: brightness(1.05); }
+
+        .lure .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fff6d8;
+            box-shadow: 0 0 10px #fff1c2;
+        }
+
+        main { max-width: 980px; margin: 0 auto; padding: 28px 22px 72px; }
+
+        .mast {
+            padding: 12px 0 8px;
+            max-width: 44rem;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 193, 90, 0.45);
+            color: var(--lure);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            font-weight: 750;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .status i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--lure);
+            box-shadow: 0 0 10px var(--lure);
+            display: block;
+        }
+
+        h1, h2 {
+            font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+        }
+
+        h1 {
+            font-size: clamp(2.3rem, 5vw, 3.8rem);
+            line-height: 1.02;
+            margin-bottom: 14px;
+        }
+
+        .deck { color: var(--mist); font-size: 1.08rem; }
+
+        .when {
+            margin-top: 16px;
+            color: var(--dim);
+            font-size: 0.88rem;
+            font-weight: 650;
+        }
+
+        .ledger {
+            margin-top: 28px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        .col {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 18px 18px 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .col h2 {
+            font-family: "Avenir Next", "Segoe UI", sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--teal);
+            margin-bottom: 6px;
+        }
+
+        .col.away h2 { color: var(--lure); }
+
+        .col li {
+            list-style: none;
+            padding: 12px 0;
+            border-top: 1px solid var(--line);
+            color: var(--ink);
+            font-weight: 680;
+        }
+
+        .col li span {
+            display: block;
+            margin-top: 3px;
+            color: var(--mist);
+            font-weight: 500;
+            font-size: 0.92rem;
+        }
+
+        .log { margin-top: 28px; }
+
+        .stratum {
+            padding: 26px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .stratum h2 { font-size: 1.55rem; margin: 6px 0 10px; }
+
+        .eyebrow {
+            color: var(--teal);
+            font-size: 0.72rem;
+            font-weight: 750;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .stratum p { color: var(--mist); margin-bottom: 10px; max-width: 44rem; }
+        .stratum p:last-child { margin-bottom: 0; }
+
+        .stratum a { font-weight: 750; }
+
+        .end {
+            margin-top: 12px;
+            padding-top: 22px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .home {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 750;
+            border-bottom: 1px solid rgba(233, 247, 245, 0.35);
+            padding-bottom: 2px;
+        }
+
+        footer {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 8px 22px 36px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            color: var(--dim);
+            font-size: 0.86rem;
+            font-weight: 650;
+        }
+
+        footer a { color: var(--mist); text-decoration: none; font-weight: 750; }
+        footer a:hover { color: var(--ink); }
+
+        a:focus-visible { outline: 2px solid var(--lure); outline-offset: 3px; }
+
+        @media (max-width: 760px) {
+            .ledger { grid-template-columns: 1fr; }
+            .nav-links .quiet { display: none; }
+            main, .nav, footer { padding-left: 16px; padding-right: 16px; }
+            .brand { letter-spacing: 0.08em; font-size: 0.68rem; }
+            .nav { gap: 10px; }
+            .nav-links { gap: 12px; }
+            .nav .lure { padding: 8px 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip" href="#content">Skip to content</a>
+    <div class="nav-bar">
+        <nav class="nav" aria-label="Primary">
+            <a class="brand" href="index.html">
+                <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" rx="16" fill="#07111f"/>
+                    <path d="M9 36c7-14 20-18 32-12 5 3 8 7 9 11-7 1-12 6-13 12 6 1 11 0 14-2-6 7-16 10-26 6C16 47 8 43 9 36z" fill="#1ec4c6"/>
+                    <path d="M18 38c5 5 14 7 22 4-1-5 2-10 8-12-7-1-15 1-22 6-3 2-6 3-8 2z" fill="#7ee8df" opacity="0.4"/>
+                    <circle cx="40" cy="32" r="2" fill="#041018"/>
+                    <path d="M44 28c4-6 8-9 11-10" fill="none" stroke="#ffc15a" stroke-width="1.7" stroke-linecap="round"/>
+                    <circle cx="55" cy="17" r="2.4" fill="#ffd78a"/>
+                    <g fill="#ffb03a">
+                        <circle cx="22" cy="38" r="1.3"/>
+                        <circle cx="27" cy="39" r="1.2"/>
+                        <circle cx="32" cy="38" r="1.1"/>
+                    </g>
+                </svg>
+                Fish The Deep
+            </a>
+            <div class="nav-links">
+                <a class="quiet" href="index.html#ascent">The ascent</a>
+                <a href="privacy.html" aria-current="page">Privacy</a>
+                <a class="lure" href="https://apps.apple.com/us/app/fish-the-deep/id6841894358?uo=4" target="_blank" rel="noopener noreferrer"><span class="dot" aria-hidden="true"></span>App Store</a>
+            </div>
+        </nav>
+    </div>
+
+    <main id="content">
+        <header class="mast">
+            <p class="status"><i aria-hidden="true"></i>Data not collected</p>
+            <h1>The trench does not report you.</h1>
+            <p class="deck">Fish The Deep is a stealth swim through three connected underwater levels. This note explains the echo you release, what the publisher does not receive, and what these pages themselves refuse to ask for.</p>
+            <p class="when">Effective 7 December 2026. Written for the App Store build whose privacy label says data is not collected.</p>
+        </header>
+
+        <div class="ledger">
+            <section class="col">
+                <h2>Inside the install</h2>
+                <ul>
+                    <li>The swim in progress<span>A live route, including a trail that can be released as an echo.</span></li>
+                    <li>How far you have climbed<span>Progress through the nursery, the trench, and the final ascent can stay with that install.</span></li>
+                    <li>Nothing typed to identify you<span>The game does not need your name, email, contacts, photos, or precise location to start a run.</span></li>
+                </ul>
+            </section>
+            <section class="col away">
+                <h2>Not taken from you</h2>
+                <ul>
+                    <li>No Fish The Deep account<span>There is no publisher profile to sign into, and no second copy of a swim sitting on a game server described here.</span></li>
+                    <li>No microphone echo<span>The lure is a path drawn in the level. It is not a recording of your voice.</span></li>
+                    <li>No page that collects a run<span>This site has no form, no comment box, and no analytics script.</span></li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="log">
+            <article class="stratum">
+                <p class="eyebrow">Scope</p>
+                <h2>What this note is willing to cover</h2>
+                <p>It covers the Fish The Deep app and the public introduction beside this page. It does not cover Apple’s App Store, an Apple ID, payments, device backup, or Screen Time. Those remain Apple’s services, under Apple’s terms.</p>
+                <p>The publisher is the seller named on the App Store listing. This site does not publish a separate personal address, homepage, or private contact.</p>
+            </article>
+
+            <article class="stratum">
+                <p class="eyebrow">The lure</p>
+                <h2>An echo is a route played backward</h2>
+                <p>Quiet movement can leave a trail. When you release the echo, that trail runs back the way you came, and a listening predator turns toward water you have already left. In privacy terms, the trail is gameplay state: geometry in the current level, used so you can slip the other direction.</p>
+                <p>Making that lure does not require a microphone, does not create an audio file of you, and is not described here as something uploaded for the publisher to hear. If a system permission sheet ever appears, it should be Apple’s own prompt for a capability that build actually uses. This note does not ask you to grant one.</p>
+            </article>
+
+            <article class="stratum">
+                <p class="eyebrow">The label</p>
+                <h2>What the store already declares</h2>
+                <p>On the App Store, the privacy section for Fish The Deep says the developer does not collect data from the app. Apple also notes that practices can vary with the features you use or your age. This page is written to match the “data not collected” declaration, not to invent a pipeline the listing does not show.</p>
+                <p>There is no advertising network, analytics vendor, or account host named here, because this version of the game is not described as using one. Naming a processor we do not use would make the note less true, not more complete.</p>
+            </article>
+
+            <article class="stratum">
+                <p class="eyebrow">The device</p>
+                <h2>A run stays with the phone or tablet that played it</h2>
+                <p>Progress and the session you are in live with the copy of Fish The Deep installed on that iPhone or iPad. The publisher does not operate an account that would hold another copy in the cloud. Remove the app when you want that install gone; iOS deletes the app’s local container in the ordinary way.</p>
+                <p>If you back the device up through Apple, Apple may include app data in that backup. That is Apple’s backup, requested under Apple’s privacy policy. It is not a game server, and it is not a place we read your swims from.</p>
+            </article>
+
+            <article class="stratum">
+                <p class="eyebrow">The store</p>
+                <h2>Download is Apple’s transaction</h2>
+                <p>Installing, updating, and restoring Fish The Deep happen through Apple. The listing presents the game as free. The publisher does not receive your payment card number from the store. Questions about an Apple ID, a purchase record, or a refund belong with Apple.</p>
+                <p>The public privacy label can be updated when a build’s behavior changes. If the label and this page ever diverge, believe the label for the build the store is currently offering, and expect this page to be replaced so the two agree again.</p>
+            </article>
+
+            <article class="stratum">
+                <p class="eyebrow">Age</p>
+                <h2>Thirteen and up, and not a children’s service</h2>
+                <p>Apple rates Fish The Deep 13+. The rating notes frequent horror and fear themes and infrequent cartoon or fantasy violence. The game is not directed at children under 13. It does not ask for a child’s name, a school, a birthday, or a parent’s email address in order to swim.</p>
+                <p>A parent or guardian can decide whether the game stays installed by removing it, and by using Apple’s Screen Time and Family Sharing controls.</p>
+            </article>
+
+            <article class="stratum">
+                <p class="eyebrow">This site</p>
+                <h2>Two static pages, and no net for a trail</h2>
+                <p>The introduction and this note are files. They do not set a Fish The Deep account cookie, do not embed a tracker, and do not offer a box where a run could be typed in. Reading them does not submit an echo.</p>
+                <p>The host that serves the files may still keep ordinary connection logs, the way web servers do. Those logs are not a receipt for your swim. The game does not post the trail to this website.</p>
+            </article>
+
+            <article class="stratum">
+                <p class="eyebrow">Rights</p>
+                <h2>There is no remote dossier to export</h2>
+                <p>Access, correction, and deletion rights matter when a company holds personal data about you. Fish The Deep, as described in this note, does not keep a player record the publisher can look up, correct, or erase from a server. The practical way to drop the local install is to delete the app on the device.</p>
+                <p>Where a law such as the GDPR applies, it applies to personal data a controller actually has. A request sent to us cannot delete an Apple device backup or an App Store record. Those requests go to Apple. We will not pretend a swim we never received is sitting in a folder waiting to be mailed back.</p>
+            </article>
+
+            <article class="stratum">
+                <p class="eyebrow">Changes</p>
+                <h2>A new practice needs a new note</h2>
+                <p>The date at the top belongs to this text. If a later version adds an account, advertising, diagnostics that leave the device, or any other collection, this page will be replaced and the date will move with it. Until that happens, older sentences on this page are not a description of a future build, and a future build is not allowed to hide behind this one.</p>
+            </article>
+
+            <article class="stratum">
+                <p class="eyebrow">Contact</p>
+                <h2>Ask through the listing</h2>
+                <p>Questions about this note can be sent through the support channel on the App Store product page: <a href="https://apps.apple.com/us/app/fish-the-deep/id6841894358?uo=4" target="_blank" rel="noopener noreferrer">Fish The Deep on the App Store</a>. There is no personal email or private site published here. Please do not include an Apple ID password. Fish The Deep does not have one to reset.</p>
+            </article>
+        </div>
+
+        <div class="end">
+            <a class="home" href="index.html">Back to the game</a>
+            <a class="lure" href="https://apps.apple.com/us/app/fish-the-deep/id6841894358?uo=4" target="_blank" rel="noopener noreferrer"><span class="dot" aria-hidden="true"></span>Download on the App Store</a>
+        </div>
+    </main>
+
+    <footer>
+        <span>Fish The Deep</span>
+        <span>Privacy note</span>
+        <a href="index.html">Overview</a>
+    </footer>
+</body>
+</html>
